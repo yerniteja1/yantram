@@ -1,8 +1,9 @@
 // Single source of truth for site-wide constants.
-// TODO: point SITE_URL at the live domain before launch — it powers
+// SITE_URL powers
 // canonical URLs, sitemap, and social share (OG/Twitter) tags.
 export const SITE_URL = "https://yerni.online";
 export const SITE_NAME = "Yerni";
+export const PORTFOLIO_URL = "https://teja.yerni.online";
 export const SITE_DESCRIPTOR = "Digital Product Studio";
 export const SITE_TAGLINE = "BUILD. LEARN. RISE.";
 export const SITE_DESCRIPTION =
@@ -17,5 +18,6 @@ export const NAV = [
   { label: "Services", href: "#services" },
   { label: "Philosophy", href: "#philosophy" },
   { label: "Process", href: "#process" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];

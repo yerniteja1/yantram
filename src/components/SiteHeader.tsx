@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
 import Icon from "@/components/Icon";
-import LogoImage from "@/components/LogoImage";
+import YMark from "@/components/YMark";
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,7 +45,7 @@ export default function SiteHeader() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`fixed bottom-6 left-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#161412] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-lg ${
+        className={`fixed bottom-6 left-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#0F1B33] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-lg ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
@@ -55,18 +55,17 @@ export default function SiteHeader() {
       <header
         className={`fixed left-0 right-0 top-0 z-50 w-full border-b backdrop-blur-xl transition-all duration-300 ${
           scrolled
-            ? "border-stone-200 bg-[#FBF9F6]/95 shadow-[0_4px_20px_rgba(22,20,18,0.06)]"
+            ? "border-stone-200 bg-[#FBF9F6]/95 shadow-[0_4px_20px_rgba(15,27,51,0.06)]"
             : "border-stone-200/80 bg-[#FBF9F6]/85"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-14">
-          <a href="#" className="group flex items-center gap-4" onClick={() => setMenuOpen(false)}>
-            
-              <LogoImage src="/images/logo/primary-light-t.png" alt="Yerni logo" size="h-16" priority />
-            {/* <span className="hidden flex-col leading-none sm:flex">
-              <span className="font-display text-[20px] font-bold uppercase tracking-wider text-[#161412]">Yerni</span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-500">Digital Product Studio</span>
-            </span> */}
+        <div className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height] duration-300 md:px-14 ${scrolled ? "h-16" : "h-20"}`}>
+          <a href="#" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
+            <YMark className="h-11 w-11 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110" />
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[22px] font-bold tracking-tight text-[#0F1B33]">Yerni</span>
+              <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-stone-500 sm:block">Build · Learn · Rise</span>
+            </span>
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
             {NAV.map((l) => (
@@ -76,8 +75,8 @@ export default function SiteHeader() {
                 aria-current={active === l.href ? "true" : undefined}
                 className={`pb-0.5 text-[14px] transition-colors duration-200 ${
                   active === l.href
-                    ? "border-b-2 border-[#161412] font-bold text-[#161412]"
-                    : "font-semibold text-[#4F4A43] hover:text-[#161412]"
+                    ? "border-b-2 border-[#0F1B33] font-bold text-[#0F1B33]"
+                    : "font-semibold text-[#45506A] hover:text-[#0F1B33]"
                 }`}
               >
                 {l.label}
@@ -85,7 +84,7 @@ export default function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <a href="#contact" className="hidden items-center gap-2 rounded-full bg-[#161412] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_16px_rgba(22,20,18,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-[0_6px_24px_rgba(22,20,18,0.2)] sm:inline-flex">
+            <a href="#contact" className="hidden items-center gap-2 rounded-full bg-[#0F1B33] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[0_4px_16px_rgba(15,27,51,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-[0_6px_24px_rgba(15,27,51,0.2)] sm:inline-flex">
               <span>Start a Project</span>
               <Icon name="arrow-right" className="text-[18px]" />
             </a>
@@ -93,16 +92,22 @@ export default function SiteHeader() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-[#161412] shadow-sm transition-colors hover:border-stone-300 lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-[#0F1B33] shadow-sm transition-colors hover:border-stone-300 lg:hidden"
             >
               <Icon name={menuOpen ? "close" : "menu"} className="text-[22px]" />
             </button>
           </div>
         </div>
         {/* mobile menu */}
-        {menuOpen && (
+        <div
+          inert={!menuOpen}
+          className={`grid bg-[#FBF9F6]/95 transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
+            menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
           <nav
-            className="border-t border-stone-200/80 bg-[#FBF9F6]/95 px-5 pb-6 pt-3 backdrop-blur-xl lg:hidden"
+            className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-stone-200/80 px-5 pb-6 pt-3"
             aria-label="Mobile"
           >
             {NAV.map((l) => (
@@ -111,7 +116,7 @@ export default function SiteHeader() {
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
                 className={`flex items-center justify-between border-b border-stone-200/60 py-3.5 text-[15px] transition-colors ${
-                  active === l.href ? "font-bold text-[#161412]" : "font-medium text-[#4F4A43]"
+                  active === l.href ? "font-bold text-[#0F1B33]" : "font-medium text-[#45506A]"
                 }`}
               >
                 <span>{l.label}</span>
@@ -121,13 +126,14 @@ export default function SiteHeader() {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#161412] px-6 py-3 text-[14px] font-semibold text-white sm:hidden"
+              className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#0F1B33] px-6 py-3 text-[14px] font-semibold text-white sm:hidden"
             >
               <span>Start a Project</span>
               <Icon name="arrow-right" className="text-[18px]" />
             </a>
           </nav>
-        )}
+          </div>
+        </div>
       </header>
     </>
   );

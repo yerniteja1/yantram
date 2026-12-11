@@ -2,6 +2,8 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 
+export type RevealVariant = "up" | "left" | "right" | "depth" | "line";
+
 /**
  * Zero-dependency scroll reveal — pure CSS transition, triggered once
  * by IntersectionObserver. No animation library, no per-frame JS.
@@ -11,8 +13,10 @@ export function Reveal({
   delay = 0,
   y = 28,
   className,
+  variant = "up",
 }: {
-  children: ReactNode;
+  children?: ReactNode;
+  variant?: RevealVariant;
   delay?: number;
   y?: number;
   className?: string;
@@ -43,7 +47,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      className={`${className ?? ""} reveal${visible ? " reveal-visible" : ""}`}
+      className={`${className ?? ""} reveal reveal-${variant}${visible ? " reveal-visible" : ""}`}
       style={
         {
           "--reveal-y": `${y}px`,
@@ -73,13 +77,15 @@ export function StaggerItem({
   children,
   className,
   delay = 0,
+  variant,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  variant?: RevealVariant;
 }) {
   return (
-    <Reveal className={className} delay={delay} y={26}>
+    <Reveal className={className} delay={delay} y={26} variant={variant}>
       {children}
     </Reveal>
   );

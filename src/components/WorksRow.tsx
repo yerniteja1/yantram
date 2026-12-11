@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Icon from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
+import Tilt from "@/components/Tilt";
 
 // Live client-ready demos built by Yerni — each card links to the
 // deployed demo site.
@@ -237,6 +238,23 @@ const WORKS = [
 
 export default function WorksRow() {
   const worksRef = useRef<HTMLDivElement>(null);
+
+  // cards fully in view come forward; the rest sit back
+  useEffect(() => {
+    const row = worksRef.current;
+    if (!row) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          (e.target as HTMLElement).dataset.front = String(e.intersectionRatio >= 0.85);
+        }
+      },
+      { root: row, threshold: [0, 0.85] }
+    );
+    Array.from(row.children).forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
+
   const scrollWorks = (dir: 1 | -1) => {
     const el = worksRef.current;
     if (!el) return;
@@ -248,10 +266,10 @@ export default function WorksRow() {
       <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Selected Work</span>
-          <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#161412] md:text-[36px] md:leading-[44px]">Digital products designed and engineered with care.</h2>
-          <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#4F4A43]">Live demos of small-business websites we build, with cinematic intros and scroll animations. Open one on your phone, then ask us for the same for your business.</p>
+          <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33] md:text-[36px] md:leading-[44px]">Digital products designed and engineered with care.</h2>
+          <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#45506A]">Live demos of small-business websites we build, with cinematic intros and scroll animations. Open one on your phone, then ask us for the same for your business.</p>
         </div>
-        <a href="#contact" className="group inline-flex shrink-0 items-center gap-2 text-[14px] font-semibold text-[#161412] transition-colors hover:text-amber-700">
+        <a href="#contact" className="group inline-flex shrink-0 items-center gap-2 text-[14px] font-semibold text-[#0F1B33] transition-colors hover:text-amber-700">
           <span>Start a similar project</span>
                 <Icon name="arrow-right" className="text-[18px] transition-transform group-hover:translate-x-1" />
         </a>
@@ -263,9 +281,10 @@ export default function WorksRow() {
             className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {WORKS.map((w) => (
+              <div key={w.title} className="work-card w-[86vw] shrink-0 snap-center sm:w-[58vw] lg:w-[calc(50%-12px)]">
+              <Tilt className="h-full" max={5}>
               <article
-                key={w.title}
-                className="group w-[86vw] shrink-0 snap-center overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_6px_24px_rgba(22,20,18,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(22,20,18,0.08)] sm:w-[58vw] lg:w-[calc(50%-12px)]"
+                className="group h-full overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-[0_6px_24px_rgba(15,27,51,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(15,27,51,0.08)]"
               >
                 <div className="zoom-img relative h-60 w-full overflow-hidden bg-stone-100 sm:h-72">
                   <Image
@@ -286,12 +305,12 @@ export default function WorksRow() {
                       </span>
                     ))}
                   </div>
-                  <h3 className="font-display mb-2 text-[22px] font-semibold leading-8 text-[#161412] md:text-[26px] md:leading-9">
+                  <h3 className="font-display mb-2 text-[22px] font-semibold leading-8 text-[#0F1B33] md:text-[26px] md:leading-9">
                     {w.title}
                   </h3>
-                  <p className="mb-1 text-[14px] leading-6 text-[#4F4A43]">{w.what}</p>
-                  <p className="mb-1 text-[14px] leading-6 text-[#4F4A43]">{w.built}</p>
-                  <p className="mb-4 text-[14px] leading-6 text-[#4F4A43]">{w.highlights}</p>
+                  <p className="mb-1 text-[14px] leading-6 text-[#45506A]">{w.what}</p>
+                  <p className="mb-1 text-[14px] leading-6 text-[#45506A]">{w.built}</p>
+                  <p className="mb-4 text-[14px] leading-6 text-[#45506A]">{w.highlights}</p>
                   {w.motion && (
                     <p className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200/60 bg-amber-50 px-3 py-2 text-[13px] leading-5 text-amber-900">
                       <Icon name="sparkles" className="mt-0.5 shrink-0 text-[16px]" />
@@ -302,27 +321,29 @@ export default function WorksRow() {
                     href={w.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 text-[14px] font-semibold text-[#161412] transition-colors ${w.linkHover}`}
+                    className={`inline-flex items-center gap-2 text-[14px] font-semibold text-[#0F1B33] transition-colors ${w.linkHover}`}
                   >
                       <span>View live demo</span>
                       <Icon name="arrow-up-right" className="text-[18px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 </div>
               </article>
+              </Tilt>
+              </div>
             ))}
           </div>
           <div className="mt-2 flex items-center justify-center gap-4">
             <button
               onClick={() => scrollWorks(-1)}
               aria-label="Scroll works left"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#161412] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md active:translate-y-0 active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#0F1B33] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md active:translate-y-0 active:scale-95"
             >
               <Icon name="arrow-left" className="text-xl" />
             </button>
             <button
               onClick={() => scrollWorks(1)}
               aria-label="Scroll works right"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#161412] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md active:translate-y-0 active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-200 bg-white text-[#0F1B33] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-md active:translate-y-0 active:scale-95"
             >
               <Icon name="arrow-right" className="text-xl" />
             </button>

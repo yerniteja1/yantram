@@ -2,7 +2,10 @@ import Image from "next/image";
 import BotanicalCanvas from "@/components/BotanicalCanvas";
 import Icon from "@/components/Icon";
 import InquiryForm, { CopyEmailButton } from "@/components/InquiryForm";
-import LogoImage from "@/components/LogoImage";
+import HeroMark from "@/components/HeroMark";
+import MotionToggle from "@/components/MotionToggle";
+import Tilt from "@/components/Tilt";
+import YMark from "@/components/YMark";
 import SiteHeader from "@/components/SiteHeader";
 import WorksRow from "@/components/WorksRow";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
@@ -10,6 +13,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_HREF,
+  PORTFOLIO_URL,
 } from "@/lib/site";
 
 const MARQUEE = [
@@ -121,24 +125,16 @@ const VALUES = [
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#FBF9F6] font-[Space_Grotesk,Plus_Jakarta_Sans,sans-serif] text-[15px] leading-6 text-[#161412] antialiased">
+    <div className="relative min-h-screen overflow-x-clip bg-[#FBF9F6] font-[Space_Grotesk,Plus_Jakarta_Sans,sans-serif] text-[15px] leading-6 text-[#0F1B33] antialiased">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#161412] focus:px-5 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0F1B33] focus:px-5 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-white"
       >
         Skip to content
       </a>
       <BotanicalCanvas />
 
-      <div className="animate-float fixed bottom-6 right-6 z-40 flex select-none items-center gap-2.5 rounded-full border border-stone-300/80 bg-white/90 px-3.5 py-1.5 text-[#4F4A43] shadow-[0_8px_24px_rgba(22,20,18,0.06)] backdrop-blur-md">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
-        </span>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-700">Botanical Flux: Active</span>
-        <span className="text-[10px] text-stone-500">|</span>
-        <Icon name="leaf" className="text-[15px] text-stone-600" />
-      </div>
+      <MotionToggle />
 
       <SiteHeader />
 
@@ -150,13 +146,11 @@ export default function Home() {
             <div className="animate-glow pointer-events-none absolute right-12 top-48 -z-10 h-[420px] w-[420px] rounded-full bg-emerald-100/35 blur-[120px]" />
             <div className="pointer-events-none absolute left-8 top-72 -z-10 h-[400px] w-[400px] rounded-full bg-stone-200/50 blur-[130px]" />
             <section className="relative mx-auto flex max-w-7xl flex-col items-center px-5 pb-12 pt-12 text-center md:px-14 md:pb-16 md:pt-24">
-              <div className="hero-in group relative mb-6">
-                <div className="absolute -inset-3 rounded-2xl bg-gradient-to-tr from-amber-200/40 via-stone-200/50 to-emerald-200/40 opacity-80 blur-lg transition-opacity duration-700 group-hover:opacity-100" />
-                <div className="animate-float relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl transition-transform duration-500 hover:scale-105 md:h-28 md:w-28">
-                  <LogoImage src="/images/logo/brandmark-t.png" alt="Yerni brand mark" size="h-20 w-20 md:h-24 md:w-24" priority />
-                </div>
+              <div className="relative mb-6">
+                <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-blue-200/50 via-emerald-200/40 to-amber-200/50 blur-2xl" />
+                <HeroMark />
               </div>
-<div
+              <div
                 style={{ animationDelay: "0.18s" }}
                 className="hero-in mb-4 inline-flex items-center gap-3 rounded-full border border-stone-200 bg-white px-4 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-stone-800 shadow-sm"
               >
@@ -164,16 +158,15 @@ export default function Home() {
                 <span>Yerni — Digital Product Studio</span>
               </div>
               <h1
-                style={{ animationDelay: "0.18s" }}
-                className="hero-in font-display mx-auto mb-4 max-w-4xl text-[36px] font-bold leading-[44px] tracking-tight md:text-[56px] md:leading-[64px]"
+                className="font-display mx-auto mb-4 max-w-4xl text-[36px] font-bold leading-[44px] tracking-tight md:text-[56px] md:leading-[64px]"
               >
-                <span style={{ color: "#5840F0" }}>BUILD.</span>{" "}
-                <span style={{ color: "#7C3AED" }}>LEARN.</span>{" "}
-                <span style={{ color: "#F97316" }}>RISE.</span>
+                <span className="word-in text-[#1f6fd8]" style={{ animationDelay: "0.55s" }}>BUILD.</span>{" "}
+                <span className="word-in text-[#12857d]" style={{ animationDelay: "0.75s" }}>LEARN.</span>{" "}
+                <span className="word-in text-[#e8730c]" style={{ animationDelay: "0.95s" }}>RISE.</span>
               </h1>
               <p
                 style={{ animationDelay: "0.28s" }}
-                className="hero-in mx-auto mb-8 max-w-2xl text-[18px] leading-7 text-[#4F4A43]"
+                className="hero-in mx-auto mb-8 max-w-2xl text-[18px] leading-7 text-[#45506A]"
               >
                 Yerni is a digital product studio building websites, mobile apps, backend systems, e-commerce platforms, and AI-powered products.
               </p>
@@ -181,11 +174,11 @@ export default function Home() {
                 style={{ animationDelay: "0.36s" }}
                 className="hero-in mb-12 flex flex-wrap items-center justify-center gap-4"
               >
-                <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-[#161412] px-8 py-3 text-[14px] font-semibold text-white shadow-[0_6px_20px_rgba(22,20,18,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-[0_10px_30px_rgba(22,20,18,0.22)] active:translate-y-0 active:scale-[0.98]">
+                <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-[#0F1B33] px-8 py-3 text-[14px] font-semibold text-white shadow-[0_6px_20px_rgba(15,27,51,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-[0_10px_30px_rgba(15,27,51,0.22)] active:translate-y-0 active:scale-[0.98]">
                   <span>Start a Project</span>
                   <Icon name="arrow-up-right" className="text-[18px]" />
                 </a>
-                <a href="#selected-works" className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-8 py-3 text-[14px] font-semibold text-[#161412] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 active:translate-y-0 active:scale-[0.98]">
+                <a href="#selected-works" className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-8 py-3 text-[14px] font-semibold text-[#0F1B33] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-300 hover:bg-stone-50 active:translate-y-0 active:scale-[0.98]">
                   <span>View Work</span>
                   <Icon name="arrow-down" className="text-[18px]" />
                 </a>
@@ -193,15 +186,15 @@ export default function Home() {
               <Stagger className="grid w-full max-w-4xl grid-cols-1 gap-4 pt-6 sm:grid-cols-3">
                 {HIGHLIGHTS.map((m, idx) => (
                   <StaggerItem key={m.title} delay={idx * 0.08}>
-                    <div className="flex items-center gap-4 rounded-xl border border-stone-200/80 bg-white p-6 text-left shadow-[0_4px_16px_rgba(22,20,18,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div className="flex items-center gap-4 rounded-xl border border-stone-200/80 bg-white p-6 text-left shadow-[0_4px_16px_rgba(15,27,51,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                       <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 hover:scale-110 ${m.bg}`}>
                         <Icon name={m.icon} className="text-2xl" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-display text-[17px] font-semibold leading-6 text-[#161412]">
+                        <span className="font-display text-[17px] font-semibold leading-6 text-[#0F1B33]">
                           {m.title}
                         </span>
-                        <span className="text-[13px] leading-5 text-[#4F4A43]">{m.sub}</span>
+                        <span className="text-[13px] leading-5 text-[#45506A]">{m.sub}</span>
                       </div>
                     </div>
                   </StaggerItem>
@@ -227,18 +220,19 @@ export default function Home() {
             <Reveal className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="flex max-w-xl flex-col gap-1">
                 <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Services</span>
-                <h2 className="font-display text-[28px] font-semibold leading-9 tracking-tight text-[#161412] md:text-[36px] md:leading-[44px]">
+                <h2 className="font-display text-[28px] font-semibold leading-9 tracking-tight text-[#0F1B33] md:text-[36px] md:leading-[44px]">
                   What we build
                 </h2>
               </div>
-              <p className="max-w-md text-[15px] text-[#4F4A43]">
+              <p className="max-w-md text-[15px] text-[#45506A]">
                 Yerni designs, builds, launches, and maintains digital products — from first prototype to long-term infrastructure.
               </p>
             </Reveal>
             <Stagger className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {SERVICES.map((c, idx) => (
-                <StaggerItem key={c.title} delay={idx * 0.08}>
-                <div className="group flex h-full flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-8 shadow-[0_4px_20px_rgba(22,20,18,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(22,20,18,0.07)]">
+                <StaggerItem key={c.title} delay={(idx % 2) * 0.1} variant={idx % 2 ? "right" : "left"}>
+                <Tilt className="h-full" max={6}>
+                <div className="group flex h-full flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-8 shadow-[0_4px_20px_rgba(15,27,51,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_36px_rgba(15,27,51,0.07)]">
                   <div className="mb-6 flex items-center justify-between">
                     <div className={`flex h-12 w-12 items-center justify-center rounded-xl border ${c.iconBg}`}>
                       <Icon name={c.icon} className="text-2xl" />
@@ -246,8 +240,8 @@ export default function Home() {
                     <span className="rounded-full border border-stone-200/70 bg-stone-100 px-3 py-1 text-[11px] font-semibold tracking-wide text-stone-700">{c.chip}</span>
                   </div>
                   <div className="mb-6">
-                    <h3 className={`font-display mb-2 text-[24px] font-semibold leading-8 text-[#161412] transition-colors ${c.hover}`}>{c.title}</h3>
-                    <p className="text-[15px] text-[#4F4A43]">{c.desc}</p>
+                    <h3 className={`font-display mb-2 text-[24px] font-semibold leading-8 text-[#0F1B33] transition-colors ${c.hover}`}>{c.title}</h3>
+                    <p className="text-[15px] text-[#45506A]">{c.desc}</p>
                   </div>
                   <div className="zoom-img relative flex h-52 w-full items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
                     {c.img ? (
@@ -273,6 +267,7 @@ export default function Home() {
                     )}
                   </div>
                 </div>
+                </Tilt>
                 </StaggerItem>
               ))}
             </Stagger>
@@ -285,24 +280,24 @@ export default function Home() {
                 <Icon name="flower" className="text-[18px]" />
                 <span>Our Philosophy</span>
               </div>
-              <h2 className="font-display mb-6 text-[28px] font-bold tracking-tight text-[#161412] md:text-[40px] md:leading-[48px]">
+              <h2 className="font-display mb-6 text-[28px] font-bold tracking-tight text-[#0F1B33] md:text-[40px] md:leading-[48px]">
                 &ldquo;Nature&rsquo;s discipline. Digital craft.&rdquo;
               </h2>
-              <p className="mx-auto mb-10 max-w-2xl text-[18px] leading-7 text-[#4F4A43]">
+              <p className="mx-auto mb-10 max-w-2xl text-[18px] leading-7 text-[#45506A]">
                 Human thinking first, engineering discipline always. We use modern technology — and AI as a tool, not a shortcut — to build systems that stay maintainable for years.
               </p>
               <div className="mx-auto mb-10 grid max-w-3xl grid-cols-1 gap-4 text-left sm:grid-cols-3">
                 <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm">
                   <p className="font-display mb-2 text-[15px] font-bold uppercase tracking-wider text-amber-700">BUILD</p>
-                  <p className="text-[14px] leading-6 text-[#4F4A43]">Strong foundations, clean architecture, reliability, security, and maintainability — the parts nobody sees, everybody feels.</p>
+                  <p className="text-[14px] leading-6 text-[#45506A]">Strong foundations, clean architecture, reliability, security, and maintainability — the parts nobody sees, everybody feels.</p>
                 </div>
                 <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm">
                   <p className="font-display mb-2 text-[15px] font-bold uppercase tracking-wider text-emerald-800">LEARN</p>
-                  <p className="text-[14px] leading-6 text-[#4F4A43]">Continuous improvement, modern tools, AI-assisted development, experimentation, and knowledge sharing — growth through learning.</p>
+                  <p className="text-[14px] leading-6 text-[#45506A]">Continuous improvement, modern tools, AI-assisted development, experimentation, and knowledge sharing — growth through learning.</p>
                 </div>
                 <div className="rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm">
                   <p className="font-display mb-2 text-[15px] font-bold uppercase tracking-wider text-stone-800">RISE</p>
-                  <p className="text-[14px] leading-6 text-[#4F4A43]">Rapid iteration, shipping, and growth — momentum without the mess, delivering results that scale.</p>
+                  <p className="text-[14px] leading-6 text-[#45506A]">Rapid iteration, shipping, and growth — momentum without the mess, delivering results that scale.</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-8 text-[14px] font-semibold text-stone-700">
@@ -320,26 +315,38 @@ export default function Home() {
           <section id="process" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-12 md:px-14">
             <Reveal className="mx-auto mb-12 max-w-2xl text-center">
               <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Our Process</span>
-              <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#161412] md:text-[36px] md:leading-[44px]">How we work</h2>
-              <p className="mt-2 text-[15px] text-[#4F4A43]">Four clear stages from first conversation to a product that keeps improving after launch.</p>
+              <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33] md:text-[36px] md:leading-[44px]">How we work</h2>
+              <p className="mt-2 text-[15px] text-[#45506A]">Four clear stages from first conversation to a product that keeps improving after launch.</p>
             </Reveal>
+            <div aria-hidden className="relative mb-5 hidden h-3 lg:block">
+              <Reveal variant="line" className="process-line absolute inset-x-[12.5%] top-1/2 h-0.5 -translate-y-1/2" />
+              <div className="absolute inset-0 grid grid-cols-4 gap-4">
+                {STEPS.map((s, idx) => (
+                  <Reveal key={s.n} variant="depth" delay={0.2 + idx * 0.3} className="mx-auto h-3 w-3">
+                    <span className="block h-3 w-3 rounded-full border-2 border-white bg-[#1f6fd8] shadow" />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
             <Stagger className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
               {STEPS.map((s, idx) => (
-                <StaggerItem key={s.title} delay={idx * 0.08}>
+                <StaggerItem key={s.title} delay={idx * 0.15} variant="depth">
+                <Tilt className="h-full" max={10}>
                 <div className={`group flex h-full flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${s.hoverBorder}`}>
                   <div>
                     <div className="mb-4 flex items-center justify-between">
                       <span className={`flex h-8 w-8 items-center justify-center rounded-full border text-[20px] font-bold ${s.numBg}`}>{s.n}</span>
                       <Icon name={s.icon} className={`text-stone-400 transition-colors ${s.iconHover}`} />
                     </div>
-                    <h3 className="font-display mb-1 text-[20px] font-semibold leading-7 text-[#161412]">{s.title}</h3>
+                    <h3 className="font-display mb-1 text-[20px] font-semibold leading-7 text-[#0F1B33]">{s.title}</h3>
                     <p className={`mb-3 text-[14px] font-semibold ${s.subCls}`}>{s.sub}</p>
-                    <p className="text-[13px] leading-5 text-[#4F4A43]">{s.desc}</p>
+                    <p className="text-[13px] leading-5 text-[#45506A]">{s.desc}</p>
                   </div>
                   <div className={`flex items-center justify-end pt-4 ${s.foot}`}>
                     <Icon name={s.footIcon} className="text-lg transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
+                </Tilt>
                 </StaggerItem>
               ))}
             </Stagger>
@@ -351,8 +358,8 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-[#F5F2EC] p-8 md:p-16">
               <div className="mb-12 max-w-2xl">
                 <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Why Yerni</span>
-                <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#161412] md:text-[36px] md:leading-[44px]">A product partner, not just a vendor.</h2>
-                <p className="mt-2 text-[15px] text-[#4F4A43]">Why founders and product teams trust Yerni: clear communication, visible milestones, and production-minded engineering — from first commit to long-term maintenance.</p>
+                <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33] md:text-[36px] md:leading-[44px]">A product partner, not just a vendor.</h2>
+                <p className="mt-2 text-[15px] text-[#45506A]">Why founders and product teams trust Yerni: clear communication, visible milestones, and production-minded engineering — from first commit to long-term maintenance.</p>
               </div>
               <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {VALUES.map((v) => (
@@ -360,12 +367,12 @@ export default function Home() {
                     <div className={`mb-1 flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 ${v.color}`}>
                       <Icon name={v.icon} className="text-xl" />
                     </div>
-                    <h3 className="font-display text-[20px] font-semibold leading-7 text-[#161412]">{v.title}</h3>
-                    <p className="text-[13px] leading-5 text-[#4F4A43]">{v.desc}</p>
+                    <h3 className="font-display text-[20px] font-semibold leading-7 text-[#0F1B33]">{v.title}</h3>
+                    <p className="text-[13px] leading-5 text-[#45506A]">{v.desc}</p>
                   </div>
                 ))}
                 <a href="#contact" className="group flex flex-col justify-center gap-2 rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                  <span className="font-display text-[20px] font-semibold leading-7 text-[#161412]">Have a product in mind?</span>
+                  <span className="font-display text-[20px] font-semibold leading-7 text-[#0F1B33]">Have a product in mind?</span>
                   <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-amber-700">
                     <span>Start a project</span>
                     <Icon name="arrow-right" className="text-[18px] transition-transform group-hover:translate-x-1" />
@@ -376,20 +383,44 @@ export default function Home() {
             </Reveal>
           </section>
 
+          {/* ABOUT */}
+          <section id="about" className="mx-auto w-full max-w-5xl scroll-mt-24 px-5 py-12 md:px-14">
+            <Reveal variant="depth">
+              <div className="flex flex-col items-center gap-8 rounded-3xl border border-stone-200/90 bg-white p-8 text-center shadow-[0_8px_32px_rgba(15,27,51,0.05)] md:flex-row md:p-12 md:text-left">
+                <Tilt className="shrink-0" max={18}>
+                  <div className="rounded-2xl bg-[#F5F2EC] p-4">
+                    <Image src="/images/founder-mark.png" alt="Yerni Teja's founder mark" width={160} height={160} className="h-32 w-32 md:h-40 md:w-40" />
+                  </div>
+                </Tilt>
+                <div>
+                  <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">About</span>
+                  <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#0F1B33]">Founded by Yerni Teja</h2>
+                  <p className="mt-3 text-[15px] leading-7 text-[#45506A]">
+                    The studio is named for Yerni Mamba of Visakhapatnam. You work directly with the person building your product, from the first conversation to long after launch.
+                  </p>
+                  <a href={PORTFOLIO_URL} className="group mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-amber-700">
+                    <span>See the founder&rsquo;s portfolio</span>
+                    <Icon name="arrow-up-right" className="text-[18px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          </section>
+
           {/* CTA */}
           <section id="contact" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-16 md:px-14">
             <Reveal>
-            <div className="relative flex flex-col items-center overflow-hidden rounded-3xl border border-stone-200/90 bg-white p-8 text-center shadow-[0_16px_48px_rgba(22,20,18,0.06)] transition-shadow duration-500 hover:shadow-[0_24px_64px_rgba(22,20,18,0.10)] md:p-24">
+            <div className="relative flex flex-col items-center overflow-hidden rounded-3xl border border-stone-200/90 bg-white p-8 text-center shadow-[0_16px_48px_rgba(15,27,51,0.06)] transition-shadow duration-500 hover:shadow-[0_24px_64px_rgba(15,27,51,0.10)] md:p-24">
               <div className="animate-glow pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-amber-100/50 blur-3xl" />
               <div className="animate-glow pointer-events-none absolute -bottom-24 right-10 h-80 w-80 rounded-full bg-emerald-100/40 blur-3xl" />
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-stone-200 bg-[#F5F2EC] text-[#161412] shadow-sm">
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl border border-stone-200 bg-[#F5F2EC] text-[#0F1B33] shadow-sm">
                 <Icon name="mail" className="text-3xl" />
               </div>
               <span className="mb-2 text-[12px] font-semibold uppercase tracking-widest text-amber-700">Start a Project</span>
-              <h2 className="font-display mb-4 max-w-2xl text-[28px] font-bold leading-9 text-[#161412] md:text-[40px] md:leading-[48px]">
+              <h2 className="font-display mb-4 max-w-2xl text-[28px] font-bold leading-9 text-[#0F1B33] md:text-[40px] md:leading-[48px]">
                 Have a product in mind? Let&rsquo;s build it.
               </h2>
-              <p className="mb-8 max-w-xl text-[18px] leading-7 text-[#4F4A43]">
+              <p className="mb-8 max-w-xl text-[18px] leading-7 text-[#45506A]">
                 New products, web applications, mobile apps, backend systems, e-commerce, AI integrations — or an existing product that needs improvement and maintenance.
               </p>
               <InquiryForm />
@@ -398,11 +429,11 @@ export default function Home() {
               </div>
               <p className="text-[13px] text-stone-600">
                 Direct:{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[#161412] underline-offset-4 hover:underline">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[#0F1B33] underline-offset-4 hover:underline">
                   {CONTACT_EMAIL}
                 </a>{" "}
                 •{" "}
-                <a href={CONTACT_PHONE_HREF} className="font-medium text-[#161412] underline-offset-4 hover:underline">
+                <a href={CONTACT_PHONE_HREF} className="font-medium text-[#0F1B33] underline-offset-4 hover:underline">
                   {CONTACT_PHONE_DISPLAY}
                 </a>{" "}
                 • Typical response within 24 hours
@@ -416,33 +447,31 @@ export default function Home() {
       <footer className="relative z-10 mt-auto w-full border-t border-stone-200/90 bg-[#F5F2EC] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 text-center md:flex-row md:px-14 md:text-left">
           <div className="flex items-center gap-3">
-
-              <LogoImage src="/images/logo/brandmark-t.png" alt="Yerni logo" size="h-20 w-20" />
+              <YMark className="h-16 w-16 shrink-0" />
             <div className="flex flex-col gap-1">
-              <span className="font-display text-[20px] font-bold uppercase tracking-wider text-[#161412]">Yerni</span>
+              <span className="font-display text-[20px] font-bold uppercase tracking-wider text-[#0F1B33]">Yerni</span>
               <span className="text-[11px] font-semibold uppercase tracking-widest text-stone-500">Digital Product Studio</span>
-              <p className="max-w-sm text-[13px] text-[#4F4A43]">Building and evolving websites, mobile apps, backend systems, and AI-powered digital products.</p>
+              <p className="max-w-sm text-[13px] text-[#45506A]">Building and evolving websites, mobile apps, backend systems, and AI-powered digital products.</p>
               <p className="text-[12px] font-semibold uppercase tracking-widest text-stone-600">BUILD. LEARN. RISE.</p>
-              <p className="text-[13px] text-[#4F4A43]">
-                <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-[#161412] hover:underline">
+              <p className="text-[13px] text-[#45506A]">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-4 hover:text-[#0F1B33] hover:underline">
                   {CONTACT_EMAIL}
                 </a>{" "}
                 •{" "}
-                <a href={CONTACT_PHONE_HREF} className="underline-offset-4 hover:text-[#161412] hover:underline">
+                <a href={CONTACT_PHONE_HREF} className="underline-offset-4 hover:text-[#0F1B33] hover:underline">
                   {CONTACT_PHONE_DISPLAY}
                 </a>
               </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-8">
-            <a href="#services" className="text-[12px] font-semibold text-[#4F4A43] transition-colors duration-200 hover:text-[#161412]">Services</a>
-            <a href="#selected-works" className="text-[12px] font-semibold text-[#4F4A43] transition-colors duration-200 hover:text-[#161412]">Work</a>
-            <a href="#process" className="text-[12px] font-semibold text-[#4F4A43] transition-colors duration-200 hover:text-[#161412]">Process</a>
-            <a href="#contact" className="text-[12px] font-semibold text-[#4F4A43] transition-colors duration-200 hover:text-[#161412]">Contact</a>
-            <a href="#" className="text-[12px] font-semibold text-[#4F4A43] transition-colors duration-200 hover:text-[#161412]">Privacy</a>
-            <a href="#" className="text-[12px] font-semibold text-[#4F4A43] transition-colors duration-200 hover:text-[#161412]">Terms</a>
+            <a href="#services" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">Services</a>
+            <a href="#selected-works" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">Work</a>
+            <a href="#about" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">About</a>
+            <a href="#process" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">Process</a>
+            <a href="#contact" className="text-[12px] font-semibold text-[#45506A] transition-colors duration-200 hover:text-[#0F1B33]">Contact</a>
           </div>
-          <div className="text-[13px] text-stone-600">© 2026 Yerni. BUILD. LEARN. RISE.</div>
+          <div className="text-[13px] text-stone-600">© 2026 Yerni</div>
         </div>
       </footer>
     </div>

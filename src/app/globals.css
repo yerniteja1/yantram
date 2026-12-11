@@ -7,14 +7,32 @@
   --color-surface-container: #f7f5f0;
   --color-surface-high: #ede9e1;
   --color-well: #f4efea;
-  --color-primary: #161412;
-  --color-primary-soft: #2b2623;
+  --color-primary: #0f1b33;
+  --color-primary-soft: #223052;
   --color-muted: #706963;
   --color-hairline: #e8e2d9;
   --color-gold: #c59b27;
   --color-gold-deep: #9e7114;
   --color-sage: #2d5a43;
   --color-sage-bright: #3b7255;
+
+  /* amber and emerald are remapped to the logo's orange and teal */
+  --color-amber-50: #fff6ea;
+  --color-amber-100: #ffe8c7;
+  --color-amber-200: #ffd48f;
+  --color-amber-400: #fbab34;
+  --color-amber-500: #f7931a;
+  --color-amber-600: #ea7a0c;
+  --color-amber-700: #b85a07;
+  --color-amber-800: #94470a;
+  --color-amber-900: #793b0c;
+  --color-emerald-50: #ecfaf8;
+  --color-emerald-100: #cef1ed;
+  --color-emerald-200: #a2e3dc;
+  --color-emerald-500: #2bb3a9;
+  --color-emerald-600: #17968e;
+  --color-emerald-700: #12787a;
+  --color-emerald-800: #115f63;
 
   --font-syne: "Syne", sans-serif;
   --font-grotesk: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
@@ -26,14 +44,14 @@ html {
 
 body {
   background-color: #fbf9f6;
-  color: #161412;
+  color: #0f1b33;
   font-family: var(--font-grotesk);
   overscroll-behavior: none;
 }
 
 ::selection {
   background: #e7e5e4;
-  color: #161412;
+  color: #0f1b33;
 }
 
 .bg-atelier-mesh {
@@ -149,7 +167,171 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #c59b27;
+  outline: 2px solid #1f6fd8;
   outline-offset: 3px;
 }
 
+
+/* ---- reveal variants ---- */
+.reveal-left:not(.reveal-visible) {
+  transform: translateX(-44px) rotate(-1deg);
+}
+.reveal-right:not(.reveal-visible) {
+  transform: translateX(44px) rotate(1deg);
+}
+.reveal-depth:not(.reveal-visible) {
+  transform: perspective(900px) translateY(36px) rotateX(18deg) scale(0.92);
+}
+.reveal-line {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.reveal-line.reveal-visible {
+  transform: scaleX(1);
+}
+.process-line {
+  background: linear-gradient(90deg, #1f6fd8, #2bb3a9, #f7931a);
+}
+
+/* ---- hero: the Y assembles, then floats in 3D ---- */
+.hero-mark {
+  perspective: 700px;
+}
+.hero-mark-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s ease-out;
+}
+.hero-mark-sway {
+  transform-style: preserve-3d;
+  animation: sway 7s ease-in-out 1.4s infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotateY(16deg);
+  }
+  75% {
+    transform: translateY(-4px) rotateY(-16deg);
+  }
+}
+.hero-mark :is(.y-blue, .y-teal, .y-stem, .y-dot) {
+  animation: 1s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.hero-mark .y-blue {
+  animation-name: fromLeft;
+}
+.hero-mark .y-teal {
+  animation-name: fromRight;
+  animation-delay: 0.12s;
+}
+.hero-mark .y-stem {
+  animation-name: fromBelow;
+  animation-delay: 0.24s;
+}
+.hero-mark .y-dot {
+  animation-name: fromAbove;
+  animation-delay: 0.45s;
+}
+@keyframes fromLeft {
+  from {
+    opacity: 0;
+    transform: translate(-90px, -30px);
+  }
+}
+@keyframes fromRight {
+  from {
+    opacity: 0;
+    transform: translate(90px, -30px);
+  }
+}
+@keyframes fromBelow {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+}
+@keyframes fromAbove {
+  from {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+
+.word-in {
+  display: inline-block;
+  animation: wordIn 0.8s cubic-bezier(0.21, 0.65, 0.16, 1) both;
+}
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: perspective(600px) translateY(0.5em) rotateX(-70deg);
+    filter: blur(6px);
+  }
+}
+
+/* ---- 3D cards ---- */
+.tilt {
+  perspective: 1100px;
+}
+.tilt-inner {
+  position: relative;
+  height: 100%;
+  border-radius: 1rem;
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.35s ease-out;
+}
+.tilt-inner[data-tilting] {
+  transition-duration: 0.08s;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(47, 125, 225, 0.12), transparent 55%);
+}
+.tilt-inner[data-tilting] .tilt-glare {
+  opacity: 1;
+}
+
+.work-card {
+  transition:
+    scale 0.5s cubic-bezier(0.21, 0.65, 0.16, 1),
+    opacity 0.5s;
+}
+.work-card[data-front="false"] {
+  scale: 0.93;
+  opacity: 0.55;
+}
+
+/* ---- pause button ---- */
+[data-motion="off"] :is(.animate-float, .animate-marquee, .animate-glow, .hero-mark-sway) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+  .hero-mark-sway,
+  .hero-mark :is(.y-blue, .y-teal, .y-stem, .y-dot),
+  .word-in {
+    animation: none;
+  }
+  .reveal.reveal {
+    transform: none;
+    transition: none;
+  }
+  .work-card,
+  .tilt-inner {
+    transition: none;
+  }
+}

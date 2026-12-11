@@ -16,7 +16,7 @@ const PROJECT_TYPES = [
 ];
 
 const inputCls =
-  "w-full rounded-lg border border-stone-200 bg-white px-4 py-3 text-[15px] text-[#161412] placeholder:text-stone-400 outline-none transition-colors focus:border-[#161412]";
+  "w-full rounded-lg border border-stone-200 bg-white px-4 py-3 text-[15px] text-[#0F1B33] placeholder:text-stone-400 outline-none transition-colors focus:border-[#0F1B33]";
 const labelCls =
   "mb-1.5 block text-[12px] font-semibold uppercase tracking-wider text-stone-600";
 
@@ -32,7 +32,7 @@ export function CopyEmailButton() {
   return (
     <button
       onClick={copyEmail}
-      className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-100 px-6 py-3 text-[12px] font-semibold text-[#161412] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-200 active:translate-y-0 active:scale-[0.98]"
+      className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-100 px-6 py-3 text-[12px] font-semibold text-[#0F1B33] transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-200 active:translate-y-0 active:scale-[0.98]"
     >
       <Icon name="copy" className="text-[16px]" />
       <span>{copied ? "Copied to Clipboard!" : "Copy Email Address"}</span>
@@ -101,20 +101,20 @@ export default function InquiryForm() {
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-emerald-200 bg-white text-emerald-800">
           <Icon name="check-circle" className="text-2xl" />
         </div>
-        <h3 className="font-display mb-1 text-[20px] font-semibold text-[#161412]">
+        <h3 className="font-display mb-1 text-[20px] font-semibold text-[#0F1B33]">
           {sent === "direct" ? "Inquiry sent — thank you" : "Your email app should now be open"}
         </h3>
-        <p className="mx-auto mb-4 max-w-md text-[14px] text-[#4F4A43]">
+        <p className="mx-auto mb-4 max-w-md text-[14px] text-[#45506A]">
           {sent === "direct" ? (
             <>
-              We&apos;ll reply to <span className="font-medium text-[#161412]">{email.trim()}</span> within
+              We&apos;ll reply to <span className="font-medium text-[#0F1B33]">{email.trim()}</span> within
               24 hours. Prefer to write directly? Use{" "}
-              <span className="font-medium text-[#161412]">{CONTACT_EMAIL}</span>.
+              <span className="font-medium text-[#0F1B33]">{CONTACT_EMAIL}</span>.
             </>
           ) : (
             <>
               We pre-filled everything — just hit send. Prefer to write directly?
-              Use <span className="font-medium text-[#161412]">{CONTACT_EMAIL}</span>.
+              Use <span className="font-medium text-[#0F1B33]">{CONTACT_EMAIL}</span>.
             </>
           )}
         </p>
@@ -191,7 +191,7 @@ export default function InquiryForm() {
         <button
           type="submit"
           disabled={sending}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#161412] px-8 py-3.5 text-[14px] font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F1B33] px-8 py-3.5 text-[14px] font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-stone-800 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0 sm:w-auto"
         >
           <span>{sending ? "Sending…" : "Send Inquiry"}</span>
           <Icon name="arrow-up-right" className="text-[18px]" />
