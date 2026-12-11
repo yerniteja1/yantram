@@ -19,6 +19,7 @@ const WORKS = [
     what: "An appetizing site for a restaurant: full menu with prices, gallery, reviews, and table booking.",
     built: "What Yantram built: menu with categories, table reservation flow, and location with maps.",
     highlights: "Highlights: menu-first mobile UX, one-tap table booking. Concept demo, not a client engagement.",
+    motion: "A wave intro, signature dishes that turn on a plate as you scroll, and dishes that fly into the order.",
     img: "/images/work/kora-restaurant.jpg",
     href: "https://kora.yerni.online",
     linkHover: "hover:text-emerald-700",
@@ -32,6 +33,7 @@ const WORKS = [
     what: "A friendly site for pet care: services, adoptable pets, product shop with search, and order over WhatsApp.",
     built: "What Yantram built: service bookings, pet listings, and a mini shop with category tabs.",
     highlights: "Highlights: shop with search and filters, WhatsApp ordering. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and service cards that stack as you scroll.",
     img: "/images/work/pawsome-pet.jpg",
     href: "https://pawsomepet.yerni.online",
     linkHover: "hover:text-emerald-700",
@@ -45,6 +47,7 @@ const WORKS = [
     what: "A warm, trustworthy site for a school: story, campus life, results wall, and parent enquiries.",
     built: "What Yantram built: Book Campus Visit flow, admission enquiry over WhatsApp, and admin-editable content.",
     highlights: "Highlights: parent-first storytelling, visit-slot booking. Concept demo, not a client engagement.",
+    motion: "A cinematic intro, admission steps that draw themselves, and results that count up.",
     img: "/images/work/suvidya-school.jpg",
     href: "https://suvidya.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -58,6 +61,7 @@ const WORKS = [
     what: "A trustworthy site for a dental clinic: treatments with starting prices, doctors, and appointment booking.",
     built: "What Yantram built: treatment catalog, doctor profiles, and WhatsApp appointment flow.",
     highlights: "Highlights: treatment guides, patient reviews. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and treatment cards that stack as you scroll.",
     img: "/images/work/smilecraft-dental.jpg",
     href: "https://smilecraft.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -84,6 +88,7 @@ const WORKS = [
     what: "A rank-focused site for a coaching institute: courses, batch finder, mentors, results wall, and demo class booking.",
     built: "What Yantram built: Find Your Batch widget, course tracks, and WhatsApp demo booking flow.",
     highlights: "Highlights: batch matching by class/subject/mode, topper results. Concept demo, not a client engagement.",
+    motion: "A cinematic intro, admission steps that draw themselves, and results that count up.",
     img: "/images/work/nextstep-academy.jpg",
     href: "https://nextstep.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -97,6 +102,7 @@ const WORKS = [
     what: "A mobile-first website for an auto service garage: services, pricing, reviews, and location.",
     built: "What Yantram built: service catalog, WhatsApp booking flow, and admin-editable content.",
     highlights: "Highlights: responsive design, instant WhatsApp enquiries. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and service cards that stack as you scroll.",
     img: "/images/work/torq-auto.jpg",
     href: "https://torq.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -110,6 +116,7 @@ const WORKS = [
     what: "A high-energy site for a gym: membership plans, trainers, gallery, and class schedules.",
     built: "What Yantram built: membership tiers, trainer profiles, and WhatsApp trial booking.",
     highlights: "Highlights: bold mobile-first design, plan comparison. Concept demo, not a client engagement.",
+    motion: "A hard-hitting intro, classes that sweep sideways as you scroll, and prices that count up.",
     img: "/images/work/forge-gym.jpg",
     href: "https://forgegym.yerni.online",
     linkHover: "hover:text-emerald-700",
@@ -123,6 +130,7 @@ const WORKS = [
     what: "An elegant site for a beauty salon: services with pricing, stylists, gallery, and reviews.",
     built: "What Yantram built: service menu, appointment booking over WhatsApp, and offer banners.",
     highlights: "Highlights: category tabs, search, instant booking. Concept demo, not a client engagement.",
+    motion: "A silk-curtain intro, an arch that opens into the salon, and stacking service cards.",
     img: "/images/work/glow-salon.jpg",
     href: "https://glowsalon.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -136,6 +144,7 @@ const WORKS = [
     what: "A grand site for an event venue: halls, packages with starting prices, gallery, and date planner.",
     built: "What Yantram built: hall listings, package cards, and event enquiry over WhatsApp.",
     highlights: "Highlights: package comparison, event-date planner. Concept demo, not a client engagement.",
+    motion: "An opening-window first screen and a sideways walk through the halls.",
     img: "/images/work/vaibhav-hall.jpg",
     href: "https://vaibhav.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -149,6 +158,7 @@ const WORKS = [
     what: "A premium site for a hotel: rooms with nightly rates, amenities, gallery, and booking enquiries.",
     built: "What Yantram built: room listings, amenity highlights, and WhatsApp reservation flow.",
     highlights: "Highlights: room showcase, date-wise enquiry. Concept demo, not a client engagement.",
+    motion: "An opening-window first screen and a sideways walk through the suites.",
     img: "/images/work/bay-hotel.jpg",
     href: "https://bayhotel.yerni.online",
     linkHover: "hover:text-emerald-700",
@@ -162,6 +172,7 @@ const WORKS = [
     what: "A clean site for a realtor: property listings with prices, filters, gallery, and site-visit booking.",
     built: "What Yantram built: searchable listings, price filters, and WhatsApp site-visit scheduling.",
     highlights: "Highlights: buy/rent filters, price sorting. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and property cards that zoom open into full details.",
     img: "/images/work/nest-realty.jpg",
     href: "https://nestreality.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -175,6 +186,7 @@ const WORKS = [
     what: "A professional site for a job consultancy: openings with salary ranges, candidate stories, and applications.",
     built: "What Yantram built: job listings, application flow over WhatsApp, and trust-building reviews.",
     highlights: "Highlights: salary-first listings, one-tap apply. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and hiring steps that draw themselves as you scroll.",
     img: "/images/work/rightjob.jpg",
     href: "https://jobconsultancy.yerni.online",
     linkHover: "hover:text-emerald-700",
@@ -188,6 +200,7 @@ const WORKS = [
     what: "A trustworthy site for a diagnostic lab: searchable test catalogue, health packages, and home sample collection.",
     built: "What Yantram built: test search with report times, package cards, and WhatsApp home-collection booking.",
     highlights: "Highlights: search-first test finder, home/lab visit toggle. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and test cards that glide into place as you search.",
     img: "/images/work/lifeline-diagnostics.jpg",
     href: "https://lifeline.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -201,6 +214,7 @@ const WORKS = [
     what: "A vibrant site for a travel agency: tour packages with prices, filters, itineraries, gallery, and trip planning.",
     built: "What Yantram built: searchable packages, day-wise itinerary views, and WhatsApp trip planning flow.",
     highlights: "Highlights: destination/budget filters, itinerary modal. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and package cards that zoom open into the itinerary.",
     img: "/images/work/yatri-travel.jpg",
     href: "https://yatri.yerni.online",
     linkHover: "hover:text-emerald-700",
@@ -214,6 +228,7 @@ const WORKS = [
     what: "A visually rich site for a wedding studio: service portfolio, pricing, gallery, and wedding planning enquiry.",
     built: "What Yantram built: service catalog with categories, gallery lightbox, and WhatsApp wedding planning flow.",
     highlights: "Highlights: category filters, budget slider, plan-my-wedding form. Concept demo, not a client engagement.",
+    motion: "A cinematic intro and service cards that zoom open into full details.",
     img: "/images/work/wedding-event.jpg",
     href: "https://wedding.yerni.online",
     linkHover: "hover:text-amber-700",
@@ -234,7 +249,7 @@ export default function WorksRow() {
         <div>
           <span className="text-[12px] font-semibold uppercase tracking-widest text-amber-700">Selected Work</span>
           <h2 className="font-display mt-1 text-[28px] font-semibold leading-9 text-[#161412] md:text-[36px] md:leading-[44px]">Digital products designed and engineered with care.</h2>
-          <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#4F4A43]">Live demos of real small-business websites we build — open one, then ask us for the same for your business.</p>
+          <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#4F4A43]">Live demos of small-business websites we build, with cinematic intros and scroll animations. Open one on your phone, then ask us for the same for your business.</p>
         </div>
         <a href="#contact" className="group inline-flex shrink-0 items-center gap-2 text-[14px] font-semibold text-[#161412] transition-colors hover:text-amber-700">
           <span>Start a similar project</span>
@@ -277,6 +292,12 @@ export default function WorksRow() {
                   <p className="mb-1 text-[14px] leading-6 text-[#4F4A43]">{w.what}</p>
                   <p className="mb-1 text-[14px] leading-6 text-[#4F4A43]">{w.built}</p>
                   <p className="mb-4 text-[14px] leading-6 text-[#4F4A43]">{w.highlights}</p>
+                  {w.motion && (
+                    <p className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200/60 bg-amber-50 px-3 py-2 text-[13px] leading-5 text-amber-900">
+                      <Icon name="sparkles" className="mt-0.5 shrink-0 text-[16px]" />
+                      <span>{w.motion}</span>
+                    </p>
+                  )}
                   <a
                     href={w.href}
                     target="_blank"
